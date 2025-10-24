@@ -6,8 +6,6 @@ import {
   NumberFieldRoot,
 } from "reka-ui";
 import { Form, Field } from "vee-validate";
-import { ref, onMounted } from "vue";
-
 
 const mustBeUnder5 = (value) => {
   if (!value) {
@@ -25,13 +23,6 @@ const onSubmit = (values) => {
   alert(JSON.stringify(values, null, 2));
 };
 
-const myRef = ref<any>(null);
-onMounted(() => {
-  // print all input elements
-  const inputElements = myRef.value.$el.querySelectorAll('input');
-  // remove last input element
-  inputElements[inputElements.length - 1]?.remove();
-});
 </script>
 
 <template>
@@ -48,24 +39,14 @@ onMounted(() => {
       v-slot="{ field, errors }"
     >
       <NumberFieldRoot
-        ref="myRef"
         :name="field.name"
         @input="field.onInput"
-        @blur="field.onBlur"
-        @change="field.onChange"
         v-model="field.value"
         @update:model-value="field['onUpdate:modelValue']"
       >
-        <label for="numberField"> cedulka </label>
-        <div>
-          <NumberFieldDecrement>
-            <div>-</div>
-          </NumberFieldDecrement>
-          <NumberFieldInput id="numberField" />
-          <NumberFieldIncrement>
-            <div>+</div>
-          </NumberFieldIncrement>
-        </div>
+        <NumberFieldDecrement> - </NumberFieldDecrement>
+        <NumberFieldInput />
+        <NumberFieldIncrement> + </NumberFieldIncrement>
       </NumberFieldRoot>
       <span>{{ errors[0] }}</span>
     </Field>
