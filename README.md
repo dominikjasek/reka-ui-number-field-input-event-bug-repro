@@ -1,23 +1,40 @@
 # reka-ui-number-field-repro
 
-This template should help get you started developing with Vue 3 in Vite.
+### Motivation
 
-## Recommended IDE Setup
+I want to be able to use [Reka-UI NumberField](https://reka-ui.com/docs/components/number-field#input) together with [Vee-Validate validation on input](https://vee-validate.logaretm.com/v4/guide/components/validation/#customizing-validation-triggers). 
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Therefore I need to add 
 
-## Recommended Browser Setup
+```ts
+@input="field.onInput"
+```
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+to `<NumberFieldRoot />` (or `<NumberFieldInput />`, doesn't matter, bug is for both). 
 
-## Customize configuration
+### Bug description
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+When I type on keyboard, there are two bugs:
+
+1) Warning about incorrect prop type
+   
+   <img width="410" height="131" alt="image" src="https://github.com/user-attachments/assets/7c190631-2902-4276-a534-c9449bdd48b2" />
+   
+```js
+   [Vue warn]: Invalid prop: type check failed for prop "modelValue". Expected Number | Null, got String with value "32". 
+  at <NumberFieldRoot name="numberField" modelValue="32" onUpdate:modelValue= (2) [ƒ, ƒ] > 
+  at <Field name="numberField" validateOnInput="" rules=fn<mustBeUnder5> > 
+  at <Form initial-values= {numberField: 3} onSubmit=fn<onSubmit> > 
+  at <App>
+```
+  
+2) I am unable to type negative numbers. When I select whole text and type `-`, it does nothing. If I type `-` again, it works.
+
+See following video:
+
+https://github.com/user-attachments/assets/b79d2c60-17fd-4cd1-82ea-4cf852ae6e58
+
+
 
 ## Project Setup
 
@@ -29,10 +46,4 @@ npm install
 
 ```sh
 npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
 ```
